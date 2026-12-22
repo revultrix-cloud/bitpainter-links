@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bitpainter Studio — MotionMood Pro v6.3 | AI Video Tools</title>
+  <meta name="description" content="Independent AI Software & Creator Tools by Bitpainter Studio. MotionMood Pro v6.3 for Windows & macOS (M1–M4) — One-Time Payment, Zero Monthly Subscriptions." />
+  <meta property="og:title" content="Bitpainter Studio — MotionMood Pro v6.3" />
+  <meta property="og:description" content="1-Click AI Motion Graphics & Kinetic Typography for Windows & macOS (M1–M4). Pay once, render locally." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-obsidian: #09090b;
+      --bg-slate: #0f172a;
+      --card-bg: rgba(17, 24, 39, 0.72);
+      --card-border: rgba(255, 255, 255, 0.09);
+      --card-hover: rgba(255, 255, 255, 0.14);
+      --text-main: #faf8f5;
+      --text-muted: #94a3b8;
+      --gold: #facc15;
+      --gold-soft: rgba(250, 204, 21, 0.14);
+      --cyan: #38bdf8;
+      --cyan-soft: rgba(56, 189, 248, 0.12);
+      --orange: #ff7849;
+      --teal: #2dd4bf;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-obsidian);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(250, 204, 21, 0.14), transparent 60%),
+        radial-gradient(ellipse 60% 40% at 85% 30%, rgba(56, 189, 248, 0.10), transparent 55%),
+        linear-gradient(180deg, #09090b 0%, #0b0f19 55%, #09090b 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      padding: 36px 16px 56px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    /* Header / Brand Identity */
+    .profile {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .avatar-wrap {
+      width: 84px;
+      height: 84px;
+      margin: 0 auto 14px;
+      border-radius: 22px;
+      background: #111827;
+      border: 2px solid rgba(250, 248, 245, 0.85);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), 0 0 28px rgba(255, 120, 73, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .avatar-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .brand-name {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .brand-sub {
+      display: block;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.38em;
+      color: var(--orange);
+      text-transform: uppercase;
+      margin-top: -2px;
+      margin-bottom: 10px;
+    }
+
+    .bio {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      max-width: 420px;
+      margin: 0 auto;
+    }
+
+    .os-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 14px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: var(--gold);
+      background: rgba(250, 204, 21, 0.08);
+      border: 1px solid rgba(250, 204, 21, 0.32);
+    }
+
+    .os-pill .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 8px var(--gold);
+    }
+
+    /* Video Card */
+    .video-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 10px;
+      margin-bottom: 18px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .video-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 8px 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--cyan);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .video-label span.duration {
+      color: var(--text-muted);
+      font-weight: 500;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    .video-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #05070c;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .video-frame iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .video-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      gap: 8px;
+    }
+
+    /* Primary Featured Product CTA */
+    .cta-featured {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      background: linear-gradient(135deg, rgba(250, 204, 21, 0.14) 0%, rgba(17, 24, 39, 0.92) 45%, rgba(56, 189, 248, 0.12) 100%);
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      border-radius: 18px;
+      padding: 18px 18px 16px;
+      margin-bottom: 12px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 12px 32px rgba(250, 204, 21, 0.08);
+    }
+
+    .cta-featured:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+      box-shadow: 0 16px 36px rgba(250, 204, 21, 0.16);
+    }
+
+    .cta-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .badge-early {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #09090b;
+      background: var(--gold);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .price-tag {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .price-tag s {
+      color: var(--text-muted);
+      font-weight: 500;
+      font-size: 0.8rem;
+      margin-right: 5px;
+    }
+
+    .cta-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .cta-desc {
+      font-size: 0.86rem;
+      color: #cbd5e1;
+      margin-bottom: 12px;
+    }
+
+    .feature-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .pill {
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .cta-button-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 12px;
+      background: var(--gold);
+      color: #09090b;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    /* Section Header */
+    .section-title {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin: 20px 0 10px 4px;
+    }
+
+    /* Secondary Links */
+    .link-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .link-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-main);
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      backdrop-filter: blur(10px);
+      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .link-btn:hover {
+      transform: translateY(-2px);
+      background: rgba(30, 41, 59, 0.75);
+      border-color: var(--cyan);
+    }
+
+    .link-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .link-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--cyan);
+    }
+
+    .link-text strong {
+      display: block;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .link-text span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .arrow {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      transition: transform 0.18s ease, color 0.18s ease;
+    }
+
+    .link-btn:hover .arrow {
+      transform: translateX(3px);
+      color: var(--cyan);
+    }
+
+    /* License Tiers Mini-Box */
+    .tiers-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .tier-box {
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    .tier-box h4 {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--cyan);
+      margin-bottom: 2px;
+    }
+
+    .tier-price {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .tier-price span {
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .tier-box p {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Social Row */
+    .socials {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 26px;
+    }
+
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 500;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--card-border);
+      padding: 8px 13px;
+      border-radius: 999px;
+      transition: color 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .social-btn:hover {
+      color: var(--text-main);
+      border-color: rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 28px;
+      font-size: 0.76rem;
+      color: #64748b;
+    }
+
+    footer a {
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      color: var(--gold);
+    }
+
+    @media (max-width: 440px) {
+      .tiers-grid {
+        grid-template-columns: 1fr;
+      }
+      .brand-name {
+        font-size: 1.45rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <!-- HEADER / BRAND -->
+    <header class="profile">
+      <div class="avatar-wrap" id="brandAvatar">
+        <!-- Inline SVG Bitpainter Studio Icon (otomatis terpakai jika tidak ada file logo.png) -->
+        <svg viewBox="0 0 100 100" width="70" height="70" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Bitpainter Studio Logo">
+          <rect width="100" height="100" rx="22" fill="#0f172a"/>
+          <path d="M68 20L80 32L52 60L40 48L68 20Z" fill="#ff7849"/>
+          <path d="M56 32L68 44" stroke="#0f172a" stroke-width="4"/>
+          <path d="M40 48C30 50 26 60 26 70C20 72 17 76 16 80C28 82 44 76 50 62L40 48Z" fill="#faf8f5"/>
+          <path d="M26 70C21 72 17 76 16 80C26 82 39 78 46 68C41 64 34 65 26 70Z" fill="#2dd4bf"/>
+          <rect x="64" y="54" width="10" height="10" rx="2" fill="#2dd4bf"/>
+          <rect x="78" y="66" width="8" height="8" rx="1.5" fill="#ff7849"/>
+          <rect x="52" y="72" width="11" height="11" rx="2" fill="#ff7849"/>
+          <rect x="68" y="74" width="7" height="7" rx="1.5" fill="#2dd4bf"/>
+        </svg>
+      </div>
+      <h1 class="brand-name">Bitpainter</h1>
+      <span class="brand-sub">Studio</span>
+      <p class="bio">
+        Independent AI Software &amp; Creator Tools.<br />
+        One-time payment &bull; Local desktop apps &bull; Zero monthly subscriptions.
+      </p>
+      <div class="os-pill">
+        <span class="dot"></span>
+        <span>Windows 10/11 &amp; macOS (Intel &amp; M1–M4)</span>
+      </div>
+    </header>
+
+    <!-- YOUTUBE DEMO EMBED -->
+    <section class="video-card" aria-label="MotionMood Pro Demo Video">
+      <div class="video-label">
+        <span>&#9654; 45-Second Before &amp; After Demo</span>
+        <span class="duration">1080p Local Render</span>
+      </div>
+      <div class="video-frame" id="youtubeContainer">
+        <div class="video-placeholder">
+          <span>Demo video preview will load here.</span>
+          <small>Edit <code>youtubeVideoId</code> in the script below to embed your YouTube demo.</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRIMARY CTA (GUMROAD) -->
+    <a href="https://bitpainterstudio.gumroad.com/l/motionmood-pro" target="_blank" rel="noopener noreferrer" class="cta-featured" id="linkGumroad">
+      <div class="cta-top-row">
+        <span class="badge-early">Early Bird Launch</span>
+        <span class="price-tag"><s>$59</s> $29 One-Time</span>
+      </div>
+      <div class="cta-title">MotionMood Pro v6.3 — Desktop AI Video Editor</div>
+      <p class="cta-desc">
+        Turn raw talking-head clips or product photos into After Effects-style motion graphics &amp; kinetic typography in 1 click.
+      </p>
+      <div class="feature-pills">
+        <span class="pill">105 Visual Moods</span>
+        <span class="pill">30 Kinetic Presets</span>
+        <span class="pill">AI Virtual Studio</span>
+        <span class="pill">Product Studio</span>
+        <span class="pill">No Subscriptions</span>
+      </div>
+      <div class="cta-button-bar">
+        <span>Get MotionMood Pro on Gumroad</span>
+        <span>&rarr;</span>
+      </div>
+    </a>
+
+    <!-- LICENSE TIERS SUMMARY -->
+    <div class="tiers-grid">
+      <div class="tier-box">
+        <h4>Creator License</h4>
+        <div class="tier-price">$29 <span>one-time</span></div>
+        <p>1 Device (Windows or macOS) + PDF Guide + Free Minor Updates</p>
+      </div>
+      <div class="tier-box">
+        <h4>Studio License</h4>
+        <div class="tier-price">$49 <span>one-time</span></div>
+        <p>3 Devices (Mix Win &amp; Mac) + Commercial Client Use</p>
+      </div>
+    </div>
+
+    <!-- ALTERNATIVE CHECKOUTS -->
+    <div class="section-title">Alternative Storefronts</div>
+    <section class="link-stack" aria-label="Alternative Checkout Links">
+      <a href="https://bitpainterstudio.itch.io/motionmood-pro" target="_blank" rel="noopener noreferrer" class="link-btn" id="linkItch">
+        <div class="link-left">
+          <div class="link-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+          </div>
+          <div class="link-text">
+            <strong>Buy on itch.io</strong>
+            <span>Indie Software Store &bull; Windows &amp; macOS</span>
+          </div>
+        </div>
+        <span class="arrow">&rarr;</span>
+      </a>
+
+      <a href="https://payhip.com/" target="_blank" rel="noopener noreferrer" class="link-btn" id="linkPayhip">
+        <div class="link-left">
+          <div class="link-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+          </div>
+          <div class="link-text">
+            <strong>Buy on Payhip</strong>
+            <span>Instant Global Checkout &bull; Card &amp; PayPal</span>
+          </div>
+        </div>
+        <span class="arrow">&rarr;</span>
+      </a>
+
+      <a href="mailto:bitpainterstudio@gmail.com?subject=MotionMood%20Pro%20v6.3%20Inquiry" class="link-btn" id="linkSupport">
+        <div class="link-left">
+          <div class="link-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div class="link-text">
+            <strong>Support &amp; License Activation</strong>
+            <span>bitpainterstudio@gmail.com &bull; Reply in 1–12 hrs</span>
+          </div>
+        </div>
+        <span class="arrow">&rarr;</span>
+      </a>
+    </section>
+
+    <!-- SOCIAL LINKS -->
+    <nav class="socials" aria-label="Social Links" id="socialLinks">
+      <a href="https://youtube.com/" target="_blank" rel="noopener noreferrer" class="social-btn" id="socialYoutube">YouTube</a>
+      <a href="https://x.com/" target="_blank" rel="noopener noreferrer" class="social-btn" id="socialX">X (Twitter)</a>
+      <a href="https://tiktok.com/" target="_blank" rel="noopener noreferrer" class="social-btn" id="socialTiktok">TikTok</a>
+      <a href="mailto:bitpainterstudio@gmail.com" class="social-btn">Email</a>
+    </nav>
+
+    <footer>
+      &copy; <span id="year"></span> Bitpainter Studio. All rights reserved.<br />
+      Built for creators who own their tools.
+    </footer>
+  </main>
+
+  <script>
+    // ============================================================
+    // CUKUP EDIT BAGIAN INI SAJA SEBELUM DEPLOY KE VERCEL / GITHUB
+    // ============================================================
+    const STUDIO_CONFIG = {
+      // Contoh: jika link YouTube-mu https://youtu.be/AbCdEf12345 -> isi "AbCdEf12345"
+      youtubeVideoId: "ABLeV4erH8w",
+
+      // Link produk live milikmu:
+      gumroadUrl: "https://bitpainterstudio.gumroad.com/l/motionmood-pro",
+      itchUrl: "https://bitpainterstudio.itch.io/motionmood-pro",
+      payhipUrl: "https://payhip.com/b/P0mna",
+
+      // Opsional: isi link profil sosmed (kosongkan "" jika belum mau ditampilkan)
+      youtubeChannelUrl: "https://www.youtube.com/@bitpainterstudio",
+      instagramUrl: "https://www.instagram.com/bitpainterstudio/",
+      tiktokUrl: "https://www.tiktok.com/@bitpainterstudio",
+
+      // Opsional: jika kamu menaruh file "avatar.png" di folder yang sama, isi "./avatar.png"
+      customAvatarPath: ""
+    };
+
+    // --- Jangan perlu ubah kode di bawah ini ---
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    if (STUDIO_CONFIG.gumroadUrl) document.getElementById("linkGumroad").href = STUDIO_CONFIG.gumroadUrl;
+    if (STUDIO_CONFIG.itchUrl) document.getElementById("linkItch").href = STUDIO_CONFIG.itchUrl;
+    if (STUDIO_CONFIG.payhipUrl) document.getElementById("linkPayhip").href = STUDIO_CONFIG.payhipUrl;
+
+    // Render YouTube Embed
+    const rawYt = (STUDIO_CONFIG.youtubeVideoId || "").trim();
+    const ytMatch = rawYt.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([a-zA-Z0-9_-]{11})/);
+    const ytId = ytMatch ? ytMatch[1] : rawYt;
+    if (ytId && ytId !== "GANTI_DENGAN_ID_YOUTUBE_KAMU") {
+      document.getElementById("youtubeContainer").innerHTML =
+        `<iframe src="https://www.youtube.com/embed/${ytId}?rel=0&modestbranding=1" title="MotionMood Pro v6.3 Demo" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
+    }
+
+    // Optional Custom Avatar Image
+    if (STUDIO_CONFIG.customAvatarPath) {
+      document.getElementById("brandAvatar").innerHTML =
+        `<img src="${STUDIO_CONFIG.customAvatarPath}" alt="Bitpainter Studio" />`;
+    }
+
+    // Hide empty social buttons automatically
+    const socialMap = [
+      ["socialYoutube", STUDIO_CONFIG.youtubeChannelUrl],
+      ["socialX", STUDIO_CONFIG.xUrl],
+      ["socialTiktok", STUDIO_CONFIG.tiktokUrl]
+    ];
+    socialMap.forEach(([id, url]) => {
+      const el = document.getElementById(id);
+      if (!url) {
+        el.style.display = "none";
+      } else {
+        el.href = url;
+      }
+    });
+  </script>
+</body>
+</html>
